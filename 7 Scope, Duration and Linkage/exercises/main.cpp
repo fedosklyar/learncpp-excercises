@@ -2,7 +2,10 @@
 
 int main()
 {
-    smallerAndLargerIntegersWithSwap();
+    // smallerAndLargerIntegersWithSwap();
+    // taskToFix();
+    // classTaskWithConstant();
+    accumulateTask();
 
     return 0;
 }
