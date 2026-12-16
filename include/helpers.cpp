@@ -4,18 +4,52 @@
 
 int getIntFromConsole(std::string_view message)
 {
-    int num;
-    std::cout << message;
-    std::cin >> num;
-    return num; 
+    while(true)
+    {
+        int num;
+        std::cout << message;
+        std::cin >> num;
+        
+        if(clearFailedExtraction())
+        {
+            std::cout << "You entered non-int value\n";
+            continue;
+        }
+
+        if(hasUnextractedInput())
+        {
+            ignoreLine();
+            std::cout << "You entered non-int value\n";
+            continue;
+        }
+        
+        return num; 
+    }
 }
 
 double getDoubleFromConsole(std::string_view message)
 {
-    double num;
-    std::cout << message;
-    std::cin >> num;
-    return num;
+    while(true)
+    {
+        double num;
+        std::cout << message;
+        std::cin >> num;
+    
+        if(clearFailedExtraction())
+        {
+            std::cout << "You entered non-int value\n";
+            continue;
+        }
+    
+        if(hasUnextractedInput())
+        {
+            ignoreLine();
+            std::cout << "You entered non-int value\n";
+            continue;
+        }
+    
+        return num;
+    }
 }
 
 char getCharFromConsole(std::string_view message)
@@ -23,6 +57,13 @@ char getCharFromConsole(std::string_view message)
     char symbol;
     std::cout << message;
     std::cin >> symbol;
+
+    //whichever first character of the input will be successfully extracted as the value for the char variable
+    //but it is possible, that the user will enter redundant characters
+    //if that is the case, we should get rid of them
+    if(hasUnextractedInput())
+        ignoreLine();
+    
     return symbol; 
 }
 
@@ -34,12 +75,6 @@ std::string getStringFromConsole(std::string_view message)
     return input; 
 }
 
-
-void clearInputBuffer()
-{
-    std::cin.clear(); //resets the state
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); //cleans the buffer
-}
 
 void ignoreLine()
 {
@@ -69,5 +104,11 @@ bool clearFailedExtraction()
 
 bool hasUnextractedInput()
 {
-    return !std::cin.eof() && std::cin.peek() != '\n';
+    //Temporarily extend it for the purposes of debugging
+    bool notEoF = !std::cin.eof();
+
+    bool nextNotEnter = std::cin.peek() != '\n';
+    
+    return notEoF && nextNotEnter;
+    //return !std::cin.eof() && std::cin.peek() != '\n';
 }
