@@ -6,9 +6,9 @@
 void calculator()
 {
     displayTask();
-    double x {getDoubleFromConsole("")};
-    char operation {getCharFromConsole("")};
-    double y {getDoubleFromConsole("")};
+    double x {getDoubleFromConsole("Enter the 1st value: ")};
+    char operation {getCharFromConsole("Enter the opearation: ")};
+    double y {getDoubleFromConsole("Enter the 2nd value: ")};
 
     if(!isValidOperation(operation))
     {
@@ -32,7 +32,7 @@ void displayTask()
     std::cout << "op - the operation from the list ('+','-','*','/','^2','^3')" << "\n";
     std::cout << "============================================================" << "\n\n\n";
 
-    std::cout << "Enter the expression: ";
+    //std::cout << "Enter the expression: ";
 }
 
 void displayExpression(double x, char operation, double y)
